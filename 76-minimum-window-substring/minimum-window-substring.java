@@ -1,51 +1,35 @@
 class Solution {
     public String minWindow(String s, String t) {
-        if(s.length()==0 || t.length()==0 || s.length()<t.length()){
-            return "";
+        int[] arr = new int[128];
+        char[] s_arr = s.toCharArray();
+        char[] t_arr = t.toCharArray();
+        for(char cur : t_arr){
+            arr[cur]++;
         }
-        Map<Character, Integer> mapT=new HashMap<>();
-        for(int i=0; i<t.length(); i++){
-            mapT.put(t.charAt(i), mapT.getOrDefault(t.charAt(i), 0)+1);
-        }
-        int required=mapT.size();
-        int l=0;
-        int r=0;
-        int create=0;
-        int[] ans={-1, 0, 0};
-        Map<Character, Integer> subStringMap=new HashMap<>();
-        while(r<s.length()){
-            char c=s.charAt(r);
-            int count=subStringMap.getOrDefault(c, 0);
-            subStringMap.put(c, count+1);
-            if(mapT.containsKey(c) && subStringMap.get(c).intValue()==mapT.get(c).intValue()){
-                create++;
+        int L = 0, R = 0;
+        int min = Integer.MAX_VALUE;
+        String ans = "";
+        int counter = 0;
+
+        while(R < s_arr.length){
+            char curChar = s_arr[R];
+            if(arr[curChar]-- > 0){
+                counter++;
             }
-            while(l<=r && required==create){
-                c=s.charAt(l);
-                if(ans[0]==-1 || ans[0]>=r-l+1){
-                    ans[0]=r-l+1;
-                    ans[1]=l;
-                    ans[2]=r;
+            while(counter == t_arr.length){
+                int currWindow = R - L + 1;
+                if(currWindow < min){
+                    min = currWindow;
+                    ans = s.substring(L, R+1);
                 }
-                subStringMap.put(c, subStringMap.get(c)-1);
-                if(mapT.containsKey(c) && subStringMap.get(c).intValue()<mapT.get(c).intValue()){
-                    create--;
+                char leftChar = s_arr[L];
+                if(arr[leftChar]++ >= 0){
+                    counter--;
                 }
-                l++;
+                L++;
             }
-            r++;
+            R++;
         }
-        if(ans[0]==-1){
-            return "";
-        }
-        return s.substring(ans[1], ans[2]+1);
+        return ans;
     }
-    static {
-    Runtime.getRuntime().addShutdownHook(new Thread(() -> {
-        try (java.io.FileWriter fw = new java.io.FileWriter("display_runtime.txt")) {
-            fw.write("0");
-        } catch (Exception e) {
-        }
-    }));
-        }
 }
