@@ -1,61 +1,29 @@
-// class Solution {
-//     public boolean checkInclusion(String s1, String s2) {
-//         if(s1.length()>s2.length()){
-//             return false;
-//         }
-//         int[] s1Map=new int[26];
-//         int[] s2Map=new int[26];
-//         for(int i=0; i<s1.length(); i++){
-//             s1Map[s1.charAt(i)-'a']++;
-//             s2Map[s2.charAt(i)-'a']++;
-//         }
-//         for(int i=0; i<s2.length()-s1.length(); i++){
-//             if(matches(s1Map, s2Map)){
-//                 return true;
-//             }
-//             s2Map[s2.charAt(i+s1.length())-'a']++;
-//             s2Map[s2.charAt(i)-'a']--;
-//         }
-//         return matches(s1Map, s2Map);
-//     }
-//     private boolean matches(int[] s1Map, int[] s2Map){
-//         for(int i=0; i<26; i++){
-//             if(s1Map[i]!=s2Map[i]){
-//                 return false;
-//             }
-//         }
-//         return true;
-//     }
-// }
-
-
-
-class Solution{
-    public boolean checkInclusion(String s1, String s2){
-        if(s1.length()>s2.length()){
-            return false;
+class Solution {
+    public boolean checkInclusion(String s1, String s2) {
+        int[] arr = new int[128];
+        int L = 0, R = 0;
+        char[] s1_arr = s1.toCharArray();
+        char[] s2_arr = s2.toCharArray();
+        for(char ch : s1_arr){
+            arr[ch]++;
         }
-        int[] s1Map=new int[26];
-        int[] s2Map=new int[26];
-        for(int i=0; i<s1.length(); i++){
-            s1Map[s1.charAt(i)-'a']++;
-            s2Map[s2.charAt(i)-'a']++;
-        }
-        for(int i=0; i<s2.length()-s1.length(); i++){
-            if(matches(s1Map, s2Map)){
-                return true;
+        int minLen = Integer.MAX_VALUE;
+        int counter = 0;
+        while(R < s2.length()){
+            char cur = s2_arr[R];
+            if(arr[cur]-- > 0){
+                counter++;
             }
-            s2Map[s2.charAt(i+s1.length())-'a']++;
-            s2Map[s2.charAt(i)-'a']--;
-        }
-        return matches(s1Map, s2Map);
-    }
-    private boolean matches(int[] s1Map, int[] s2Map){
-        for(int i=0; i<26; i++){
-            if(s1Map[i]!=s2Map[i]){
-                return false;
+            while(counter == s1.length()){
+                minLen = Math.min(minLen, R - L + 1);
+                char LeftChar = s2_arr[L];
+                if(arr[LeftChar]++ >= 0){
+                    counter--;
+                }
+                L++;
             }
+            R++;
         }
-        return true;
+        return minLen == s1.length();
     }
 }
