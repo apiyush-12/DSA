@@ -1,47 +1,13 @@
 class Solution {
-    // public String longestCommonPrefix(String[] strs) {
-    //    if(strs.length==0 || strs==null){
-    //     return "";
-    //    } 
-    //    for(int i=0; i< strs[0].length(); i++){
-    //     char ch = strs[0].charAt(i);
-    //     for(int j=1; j<strs.length; j++){
-    //         if(i==strs[j].length() || strs[j].charAt(i) != ch){
-    //             return strs[0].substring(0,i);
-    //         }
-    //     }
-    //    }
-    //    return strs[0];
-    // }
-
-    // piyush
-    // public String longestCommonPrefix(String[] strs){
-    //     if(strs.length==0 || strs==null){
-    //         return "";
-    //     }
-    //     for(int i=0; i<strs[0].length(); i++){
-    //         char ch=strs[0].charAt(i);
-    //         for(int j=1; j<strs.length; j++){
-    //             if(i==strs[j].length() || strs[j].charAt(i)!=ch){
-    //                 return strs[0].substring(0, i);
-    //             }
-    //         }
-    //     }
-    //     return strs[0];
-    // }
-
-    public String longestCommonPrefix(String[] strs){
-        if(strs.length==0 || strs==null){
-            return "";
-        }
-        for(int i=0; i<strs[0].length(); i++){
-            char ch=strs[0].charAt(i);
-            for(int j=1; j<strs.length; j++){
-                if(strs[j].length()==i || strs[j].charAt(i)!=ch){
-                    return strs[0].substring(0, i);
-                }
+    public String longestCommonPrefix(String[] strs) {
+        String common = "";
+        if(strs.length == 0) return "";
+        common = strs[0];
+        for(int i=1; i<strs.length; i++){
+            while(strs[i].indexOf(common) != 0){
+                common = common.substring(0, common.length() - 1);
             }
         }
-        return strs[0];
+        return common;
     }
 }
