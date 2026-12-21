@@ -15,6 +15,39 @@
 // }
 
 
+// class Solution{
+//     public long subArrayRanges(int[] nums){
+//         int n = nums.length;
+//         long maxSum = 0;
+//         long minSum = 0;
+//         int[] stack = new int[n];
+//         int top = -1;
+//         for(int i=0; i<=n; i++){
+//             while(top >= 0 && (i==n || nums[stack[top]] < nums[i])){
+//                 int index = stack[top--];
+//                 int left = top >= 0 ? stack[top] : -1;
+//                 int right = i;
+//                 long count = (long) (index - left)*(right-index);
+//                 maxSum += nums[index]*count;
+//             }
+//             if(i<n) stack[++top] = i;
+//         }
+//         top = -1;
+//         for(int i=0; i<=n; i++){
+//             while(top >= 0 && (i==n || nums[stack[top]] > nums[i])){
+//                 int index = stack[top--];
+//                 int left = top >= 0 ? stack[top] : -1;
+//                 int right = i;
+//                 long count = (long) (index - left)*(right-index);
+//                 minSum += nums[index]*count;
+//             }
+//             if(i<n) stack[++top] = i;
+//         }
+//         return maxSum - minSum;
+//     }
+// }
+
+
 class Solution{
     public long subArrayRanges(int[] nums){
         int n = nums.length;
@@ -23,7 +56,7 @@ class Solution{
         int[] stack = new int[n];
         int top = -1;
         for(int i=0; i<=n; i++){
-            while(top >= 0 && (i==n || nums[stack[top]] < nums[i])){
+            while(top >= 0 && (i == n || nums[stack[top]] < nums[i])){
                 int index = stack[top--];
                 int left = top >= 0 ? stack[top] : -1;
                 int right = i;
@@ -38,7 +71,7 @@ class Solution{
                 int index = stack[top--];
                 int left = top >= 0 ? stack[top] : -1;
                 int right = i;
-                long count = (long) (index - left)*(right-index);
+                long count = (long) (index-left)*(right-index);
                 minSum += nums[index]*count;
             }
             if(i<n) stack[++top] = i;
