@@ -1,66 +1,28 @@
 class MyStack {
-    // private Queue<Integer> main;
-    // private Queue<Integer> helper;
-    // public MyStack() {
-    //     main=new LinkedList<>();
-    //     helper=new LinkedList<>();
-    // }
-    
-    // public void push(int x) {
-    //     while(main.size()>0){
-    //         helper.add(main.remove());
-    //     }
-    //     main.add(x);
-    //     while(helper.size()>0){
-    //         main.add(helper.remove());
-    //     }
-    // }
-    
-    // public int pop() {
-    //     return main.remove();
-    // }
-    
-    // public int top() {
-    //     return main.peek();
-    // }
-    
-    // public boolean empty() {
-    //     if(main.size()==0){
-    //         return true;
-    //     }else{
-    //         return false;
-    //     }
-    // }
-
-
-    // piyush //
-    private Queue<Integer> main;
-    private Queue<Integer> helper;
-    public MyStack(){
-        main=new LinkedList<>();
-        helper=new LinkedList<>();
+    Queue<Integer> q = new LinkedList<>();
+    public MyStack() {
+        
     }
-    public void push(int x){
-        while(main.size()>0){
-            helper.add(main.remove());
-        }
-        main.add(x);
-        while(helper.size()>0){
-            main.add(helper.remove());
+    
+    public void push(int x) {
+        q.add(x);
+        int k = q.size();
+        for(int i=0; i<k-1; i++){
+            Integer first = q.remove();
+            q.add(first);
         }
     }
-    public int pop(){
-        return main.remove();
+    
+    public int pop() {
+        return q.remove();
     }
-    public int top(){
-        return main.peek();
+    
+    public int top() {
+        return q.peek();
     }
-    public boolean empty(){
-        if(main.size()==0){
-            return true;
-        }else{
-            return false;
-        }
+    
+    public boolean empty() {
+        return q.isEmpty();
     }
 }
 
