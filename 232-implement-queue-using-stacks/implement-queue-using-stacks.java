@@ -1,63 +1,38 @@
 class MyQueue {
-    // private Stack<Integer> main;
-    // private Stack<Integer> helper;
-    // public MyQueue() {
-    //     main = new Stack<>();
-    //     helper = new Stack<>();
-    // }
-    
-    // public void push(int x) {
-    //     while(main.size()>0){
-    //         helper.push(main.pop());
-    //     }
-    //     main.push(x);
+    Stack<Integer> pushS = new Stack<>();
+    Stack<Integer> popS = new Stack<>();
+    public MyQueue() {
         
-    //     while(helper.size()>0){
-    //         main.push(helper.pop());
-    //     }
-    // }
+    }
     
-    // public int pop() {
-    //     return main.pop();
-    // }
-    
-    // public int peek() {
-    //     return main.peek();
-    // }
-    
-    // public boolean empty() {
-    //     return main.size()==0;
-    // }
+    public void push(int x) {
+        pushS.push(x);
+    }
 
-
-    // piyush //
-    private Stack <Integer> main;
-    private Stack <Integer> helper;
-    public MyQueue(){
-        main=new Stack<>();
-        helper=new Stack<>();
-    }
-    public void push(int x){
-        while(main.size()>0){
-            helper.add(main.pop());
-        }
-        main.add(x);
-        while(helper.size()>0){
-            main.add(helper.pop());
+    private void convertPushToPops(){
+        int size = pushS.size();
+        for(int i=0; i<size; i++){
+            Integer top = pushS.pop();
+            popS.push(top);
         }
     }
-    public int pop(){
-        return main.pop();
-    }
-    public int peek(){
-        return main.peek();
-    }
-    public boolean empty(){
-        if(main.size()==0){
-            return true;
-        }else{
-            return false;
+    
+    public int pop() {
+        if(popS.isEmpty()){
+            convertPushToPops();
         }
+        return popS.pop();
+    }
+    
+    public int peek() {
+        if(popS.isEmpty()){
+            convertPushToPops();
+        }
+        return popS.peek();
+    }
+    
+    public boolean empty() {
+        return pushS.isEmpty() && popS.isEmpty();
     }
 }
 
