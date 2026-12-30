@@ -14,17 +14,36 @@
 //     }
 // }
 
+// class Solution{
+//     public int[] nextGreaterElements(int[] nums){
+//         int n=nums.length;
+//         Deque<Integer> st = new ArrayDeque<>();
+//         int[] result=new int[n];
+//         Arrays.fill(result, -1);
+//         for(int i=0; i<2*n; i++){
+//             int num=nums[i%n];
+//             while(!st.isEmpty() && nums[st.peek()] < num) result[st.pop()]=num;
+//             if(i<n) st.push(i);
+//         }
+//         return result;
+//     }
+// }
+
+
 class Solution{
     public int[] nextGreaterElements(int[] nums){
-        int n=nums.length;
-        Deque<Integer> st = new ArrayDeque<>();
-        int[] result=new int[n];
-        Arrays.fill(result, -1);
-        for(int i=0; i<2*n; i++){
-            int num=nums[i%n];
-            while(!st.isEmpty() && nums[st.peek()] < num) result[st.pop()]=num;
-            if(i<n) st.push(i);
+        int n = nums.length;
+        Deque<Integer> stack = new ArrayDeque<>();
+        int[] res = new int[n];
+        Arrays.fill(res, -1);
+        for(int i=0; i<n*2; i++){
+            int num = nums[i%n];
+            while(!stack.isEmpty() && nums[stack.peek()] < num){
+                res[stack.pop()] = num;
+            }
+            if(i<n) stack.push(i);
         }
-        return result;
+        return res;
+
     }
 }
