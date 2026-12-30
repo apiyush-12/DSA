@@ -1,37 +1,18 @@
-// class Solution {
-//     public int[] dailyTemperatures(int[] temperatures) {
-//         int n=temperatures.length;
-//         int[] ans=new int[n];
-//         Stack <Integer> stack=new Stack<>();
-//         for(int i=0; i<n; i++){
-//             while(!stack.isEmpty() && temperatures[i]>temperatures[stack.peek()]){
-//                 int index=stack.pop();
-//                 ans[index]=i-index;
-//             }
-//             stack.push(i);
-//         }
-//         return ans;
-//     }
-// }
-
-// piyush
-class Solution{
-    public int[] dailyTemperatures(int[] temperatures){
-        int n=temperatures.length;
-        int[] ans=new int[n];
-        for(int i=n-2; i>=0; i--){
-            int j=i+1;
-            while(j<n && temperatures[j]<=temperatures[i]){
-                if(ans[j]==0){
-                    j=n;
-                    break;
-                }
-                j+=ans[j];
+class Solution {
+    public int[] dailyTemperatures(int[] temperatures) {
+        int n = temperatures.length;
+        Stack<Integer> stack  = new Stack<>();
+        int[] res = new int[n];
+        for(int i=0; i<n; i++){
+            while(!stack.isEmpty() && temperatures[stack.peek()] < temperatures[i]){
+                int diff = i - stack.peek();
+                res[stack.pop()] = diff;
             }
-            if(j<n){
-                ans[i]=j-i;
-            }
+            stack.push(i);
         }
-        return ans;
+        while(!stack.isEmpty()){
+            res[stack.pop()] = 0;
+        }
+        return res;
     }
 }
